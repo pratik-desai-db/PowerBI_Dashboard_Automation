@@ -167,7 +167,23 @@ def extract_month_from_filename(name: str) -> str:
     m = re.match(r"(\d{4}-\d{2})", name)
     return m.group(1) if m else "Unknown"
 
+
+def delete_sharepoint_file(file_name: str):
+    """
+    Deletes the output file from SharePoint if it exists.
+    """
+    access_token = get_sharepoint_access_token()
+    ctx = _ctx_with_token(access_token)
+    try:
+        file_ref = ctx.web.get_file_by_server_relative_url(f"{OUTPUT_LIBRARY}/{file_name}")
+        file_ref.delete_object()
+        ctx.execute_query()
+        print(f"🗑️ Deleted old output file {file_name} from {OUTPUT_LIBRARY}")
+    except Exception as ex:
+        print(f"ℹ️ No old output file found to delete, or could not delete. Details: {ex}")
+
 # ================== MAIN PROCESSING ==================
+
 def main():
     input_files = list(download_files_from_sharepoint())
     if not input_files:
@@ -182,14 +198,12 @@ def main():
         else:
             df = pd.read_excel(file_stream, engine="openpyxl")
 
-        # Ensure expected columns exist
         expected_cols = {"SCON: Service Name", "SCON: Bandwidth"}
         missing = expected_cols - set(df.columns)
         if missing:
             print(f"⚠️ Skipping {file_name}: missing columns {missing}")
             continue
 
-        # Transformations
         df["SCON: Bandwidth (Kbit/s)"] = df["SCON: Bandwidth"].apply(convert_bandwidth)
         df["SCON: Bandwidth (Mbit/s)"] = df["SCON: Bandwidth (Kbit/s)"] / 1024.0
         df["SCON: Service Name"] = df["SCON: Service Name"].apply(
@@ -205,23 +219,12 @@ def main():
 
     new_data = pd.concat(all_data, ignore_index=True)
 
-    # Merge with existing output file if it exists
-    try:
-        token = get_sharepoint_access_token()
-        ctx = _ctx_with_token(token)
-        output_file_ref = ctx.web.get_file_by_server_relative_url(f"{OUTPUT_LIBRARY}/{OUTPUT_FILENAME}")
-        download = output_file_ref.open_binary_stream()
-        ctx.execute_query()
-        output_file_data = download.value
-        existing_data = pd.read_excel(io.BytesIO(output_file_data), engine="openpyxl")
-        final_data = pd.concat([existing_data, new_data], ignore_index=True)
-    except Exception as ex:
-        print(f"ℹ️ No existing output or failed to read it. Creating new file. Details: {ex}")
-        final_data = new_data
+    # --- DELETE OLD OUTPUT FILE ---
+    delete_sharepoint_file(OUTPUT_FILENAME)
 
-    # Save to memory & upload
+    # --- Save to memory & upload ---
     output_stream = io.BytesIO()
-    final_data.to_excel(output_stream, index=False)
+    new_data.to_excel(output_stream, index=False)
     output_stream.seek(0)
     upload_to_sharepoint(OUTPUT_FILENAME, output_stream)
 
@@ -229,4 +232,3 @@ def main():
 
 if __name__ == "__main__":
     main()
- 
