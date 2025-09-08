@@ -19,6 +19,15 @@ def convert_bandwidth(bandwidth):
             return float(bandwidth.replace(' Kbit/s', ''))
     return None
 
+# === Delete old output file if it exists ===
+os.makedirs(output_folder, exist_ok=True)
+if os.path.exists(output_file):
+    try:
+        os.remove(output_file)
+        print(f"🗑️ Deleted old output file: {output_file}")
+    except Exception as ex:
+        print(f"⚠️ Could not delete old output file: {ex}")
+
 # === Collect data from all input files ===
 all_data = []
 
@@ -39,6 +48,13 @@ for input_file in input_files:
     else:
         df = pd.read_excel(input_path, engine='openpyxl')
 
+    # Ensure expected columns exist
+    expected_cols = {"SCON: Service Name", "SCON: Bandwidth"}
+    missing = expected_cols - set(df.columns)
+    if missing:
+        print(f"⚠️ Skipping {input_file}: missing columns {missing}")
+        continue
+
     # Process file
     df['SCON: Bandwidth (Kbit/s)'] = df['SCON: Bandwidth'].apply(convert_bandwidth)
     df['SCON: Bandwidth (Mbit/s)'] = df['SCON: Bandwidth (Kbit/s)'] / 1024
@@ -56,16 +72,7 @@ for input_file in input_files:
 # === Combine all new monthly data ===
 new_data = pd.concat(all_data, ignore_index=True)
 
-# === Merge with existing output file if it exists ===
-if os.path.exists(output_file):
-    existing_data = pd.read_excel(output_file)
-    final_data = pd.concat([existing_data, new_data], ignore_index=True)
-else:
-    final_data = new_data
-
-
 # === Save to output ===
-os.makedirs(output_folder, exist_ok=True)
-final_data.to_excel(output_file, index=False)
+new_data.to_excel(output_file, index=False)
 
 print(f"✅ All files processed and saved to {output_file}")
