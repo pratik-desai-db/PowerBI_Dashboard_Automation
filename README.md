@@ -78,29 +78,30 @@ The script uses these Python libraries (installed in Azure Automation by default
 - `datetime`
 - `automationassets`
 
-Name	Package Version	Size
-certifi	2025.8.3	157.4 KB
-cffi	1.17.1	435.6 KB
-charset_normalizer	3.4.3	148.8 KB
-cryptography	5.0.6	4,317.6 KB
-et_xmlfile	2.0	17.6 KB
-idna	3.10	68.8 KB
-msal	1.33.0	114.1 KB
-numpy	1.26.4	17,813.4 KB
-Office365_REST_Python_Client	2.6.2	1,305.8 KB
-openpyxl	1.5	245 KB
-pandas	2.31	12,053.1 KB
-pyasn1	0.6.1	81.2 KB
-pycparser	2.22	114.8 KB
-PyJWT	2.101	22.5 KB
-python_dateutil	2.8.0.post0	224.5 KB
-pytz	2025.2	997.3 KB
-requests	2.3.2	99.3 KB
-rsa	9.91	33.9 KB
-rsa_python	0.1.1	3.3 KB
-six	1.17.0	10.8 KB
-typing_extensions	4.14.1	42.9 KB
-urllib3	2.5.0	126.8 KB
+| Package Name                  | Version      | Size (KB)   |
+|-------------------------------|-------------|-------------|
+| certifi                       | 2025.8.3    | 157.4       |
+| cffi                          | 1.17.1      | 435.6       |
+| charset_normalizer            | 3.4.3       | 148.8       |
+| cryptography                  | 5.0.6       | 4,317.6     |
+| et_xmlfile                    | 2.0         | 17.6        |
+| idna                          | 3.10        | 68.8        |
+| msal                          | 1.33.0      | 114.1       |
+| numpy                         | 1.26.4      | 17,813.4    |
+| Office365_REST_Python_Client  | 2.6.2       | 1,305.8     |
+| openpyxl                      | 1.5         | 245         |
+| pandas                        | 2.31        | 12,053.1    |
+| pyasn1                        | 0.6.1       | 81.2        |
+| pycparser                     | 2.22        | 114.8       |
+| PyJWT                         | 2.101       | 22.5        |
+| python_dateutil               | 2.8.0.post0 | 224.5       |
+| pytz                          | 2025.2      | 997.3       |
+| requests                      | 2.3.2       | 99.3        |
+| rsa                           | 9.91        | 33.9        |
+| rsa_python                    | 0.1.1       | 3.3         |
+| six                           | 1.17.0      | 10.8        |
+| typing_extensions             | 4.14.1      | 42.9        |
+| urllib3                       | 2.5.0       | 126.8       |
 
 ---
 
