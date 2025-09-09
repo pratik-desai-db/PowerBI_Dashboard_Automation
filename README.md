@@ -7,22 +7,22 @@ Even if you are new to automation or Python, this guide will help you easily und
 
 ## 📖 Index
 
-1. [Introduction](#introduction)
-2. [Project Structure Overview](#project-structure-overview)
-3. [Preparing Your Environment](#preparing-your-environment)
+1. [Introduction](#1-introduction)
+2. [Project Structure Overview](#2-project-structure-overview)
+3. [Preparing Your Environment](#3-preparing-your-environment)
    - [A. Azure Automation Setup](#a-azure-automation-setup)
    - [B. SharePoint Document Library Setup](#b-sharepoint-document-library-setup)
    - [C. Power BI Setup](#c-power-bi-setup)
    - [D. Python Libraries](#d-python-libraries)
-4. [How the Automation Works](#how-the-automation-works)
-5. [How to Run the Automation](#how-to-run-the-automation)
-6. [Input File Naming Requirements](#input-file-naming-requirements)
+4. [How the Automation Works](#4-how-the-automation-works)
+5. [How to Run the Automation](#5-how-to-run-the-automation)
+6. [Input File Naming Requirements](#6-input-file-naming-requirements)
 7. [Output File Name – Important for Power BI](#7-output-file-name--important-for-power-bi)
-8. [Troubleshooting & Common Questions](#troubleshooting--common-questions)
-9. [How to Change Input/Output Locations](#how-to-change-inputoutput-locations)
-10. [How to Schedule the Runbook](#how-to-schedule-the-runbook)
-11. [Glossary](#glossary)
-12. [Contact & Support](#contact--support)
+8. [Troubleshooting & Common Questions](#8-troubleshooting--common-questions)
+9. [How to Change Input/Output Locations](#9-how-to-change-inputoutput-locations)
+10. [How to Schedule the Runbook](#10-how-to-schedule-the-runbook)
+11. [Glossary](#11-glossary)
+12. [Contact & Support](#12-contact--support)
 
 ---
 
