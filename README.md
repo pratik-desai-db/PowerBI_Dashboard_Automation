@@ -97,8 +97,8 @@ The script uses these Python libraries (installed in Azure Automation by default
 | python_dateutil               | 2.8.0.post0 | 224.5       |
 | pytz                          | 2025.2      | 997.3       |
 | requests                      | 2.3.2       | 99.3        |
-| rsa                           | 9.91        | 33.9        |
-| rsa_python                    | 0.1.1       | 3.3         |
+| ~~rsa~~                       | ~~9.91~~    | ~~33.9~~    |
+| ~~rsa_python~~                | ~~0.1.1~~   | ~~3.3~~     |
 | six                           | 1.17.0      | 10.8        |
 | typing_extensions             | 4.14.1      | 42.9        |
 | urllib3                       | 2.5.0       | 126.8       |
