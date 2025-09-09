@@ -17,7 +17,7 @@ Even if you are new to automation or Python, this guide will help you easily und
 4. [How the Automation Works](#how-the-automation-works)
 5. [How to Run the Automation](#how-to-run-the-automation)
 6. [Input File Naming Requirements](#input-file-naming-requirements)
-7. [Output File Name – Important for Power BI](#output-file-name--important-for-power-bi)
+7. [Output File Name – Important for Power BI](#7-output-file-name--important-for-power-bi)
 8. [Troubleshooting & Common Questions](#troubleshooting--common-questions)
 9. [How to Change Input/Output Locations](#how-to-change-inputoutput-locations)
 10. [How to Schedule the Runbook](#how-to-schedule-the-runbook)
